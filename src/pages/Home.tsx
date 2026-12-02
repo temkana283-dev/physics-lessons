@@ -41,8 +41,13 @@ export default function Home() {
       <section className="hero">
         <div className="wrap hero-grid">
           <div className="hero-copy">
-            <h1>Физикийг томьёогоор цээжлэх биш, өөрөө туршиж ойлго</h1>
-            <p className="lead">Механикаас цөмийн физик хүртэл {total} хичээл. Бүгд монгол хэл дээр, тайлбар, бодсон жишээ, интерактив туршилт, тесттэй. Ахлах ангийн сурагч, оюутан хэн ч үнэгүй үзэж болно.</p>
+            <p className="cover-label">
+              <span>Дэвтэр №1</span>
+              <span>Физик</span>
+              <span>Ахлах анги · Их сургууль</span>
+            </p>
+            <h1>Физикийг цээжлэх биш, <mark>өөрөө туршиж</mark> ойлго</h1>
+            <p className="lead">Механикаас цөмийн физик хүртэл {total} хичээл монгол хэл дээр. Тайлбар, бодсон жишээ, туршилт, тест бүгд нэг дор. Бүртгэлгүй, үнэ төлбөргүй.</p>
             <div className="row">
               {next ? (
                 <Link className="btn primary lg" to={`/chapter/${next.chapter.id}/${next.lesson.id}`}>
@@ -60,31 +65,34 @@ export default function Home() {
               </p>
             )}
           </div>
-          <HeroLab />
+          <div className="hero-sheet">
+            <span className="hand hand-top" aria-hidden="true">гулсуурыг хөдөлгөөд үз ↓</span>
+            <HeroLab />
+            <span className="hand hand-bottom" aria-hidden="true">↑ 45° үед хамгийн хол нисдэг</span>
+          </div>
         </div>
       </section>
 
       <section className="wrap section">
         <div className="section-head">
-          <h2>Бүлгүүд</h2>
-          <p>Бүлэг бүр хичээл, томьёоны хуудас, өөрийгөө шалгах тесттэй.</p>
+          <h2>Агуулга</h2>
+          <span className="hand">{CHAPTERS.length} бүлэг, {total} хичээл</span>
         </div>
-        <ol className="chapter-list">
+        <ol className="toc">
           {CHAPTERS.map((c, i) => {
             const d = c.lessons.filter((l) => done[lessonKey(c.id, l.id)]).length
             return (
               <li key={c.id} style={{ '--c': c.color } as React.CSSProperties}>
-                <Link to={`/chapter/${c.id}`} className="chapter-row">
-                  <span className="chapter-num">{i + 1}</span>
-                  <span className="chapter-main">
+                <Link to={`/chapter/${c.id}`} className="toc-row">
+                  <span className="toc-num">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="toc-title">
                     <strong>{c.title}</strong>
-                    <span>{c.short}</span>
+                    <small>{c.lessons.map((l) => l.title).join(' · ')}</small>
                   </span>
-                  <span className="chapter-topics">{c.lessons.map((l) => l.title).join(', ')}</span>
-                  <span className="chapter-meta">
-                    <span>{c.lessons.length} хичээл</span>
-                    <span className="bar thin"><span style={{ width: `${(d / c.lessons.length) * 100}%` }} /></span>
-                    {quiz[c.id] !== undefined && <span className="badge">Тест {quiz[c.id]}%</span>}
+                  <span className="toc-dots" aria-hidden="true" />
+                  <span className="toc-count">
+                    {d === c.lessons.length ? <span className="hand done-mark">дууссан ✓</span> : d > 0 ? `${d}/${c.lessons.length} хичээл` : `${c.lessons.length} хичээл`}
+                    {quiz[c.id] !== undefined && <span className="badge">тест {quiz[c.id]}%</span>}
                   </span>
                 </Link>
               </li>
@@ -93,21 +101,21 @@ export default function Home() {
         </ol>
       </section>
 
-      <section className="wrap section tools-strip">
-        <Link to="/formulas" className="tool-link">
+      <section className="wrap section stickies">
+        <Link to="/formulas" className="sticky s1">
           <Tex tex="F = ma" />
           <strong>Томьёоны хуудас</strong>
           <span>Бүх томьёо нэг дор. Хайж, шүүж, хэвлэж болно.</span>
         </Link>
-        <Link to="/quiz" className="tool-link">
-          <span className="tool-glyph">?</span>
+        <Link to="/quiz" className="sticky s2">
+          <span className="sticky-glyph">А Б В Г</span>
           <strong>Өөрийгөө шалга</strong>
-          <span>Бүлэг бүрт тест бий. Алдсан асуулт бүрийн тайлбарыг харуулна.</span>
+          <span>Бүлэг бүрт тест бий. Алдсан асуулт бүрийн тайлбартай.</span>
         </Link>
-        <Link to="/tools" className="tool-link">
-          <span className="tool-glyph">км/ц ⇄ м/с</span>
+        <Link to="/tools" className="sticky s3">
+          <span className="sticky-glyph">км/ц → м/с</span>
           <strong>Нэгж хувиргагч</strong>
-          <span>Нэгж хувиргах болон физикийн тогтмолуудын хүснэгт.</span>
+          <span>Нэгж хувиргалт ба физикийн тогтмолуудын хүснэгт.</span>
         </Link>
       </section>
     </>

@@ -81,7 +81,7 @@ function QuizRun({ chapterId }: { chapterId: string }) {
               return (
                 <button type="button" key={k} className={`option ${state}`} onClick={() => pick(k)} disabled={picked !== null}>
                   <span className="opt-letter">{'АБВГ'[k]}</span>
-                  {o}
+                  <span className="opt-text">{o}</span>
                 </button>
               )
             })}

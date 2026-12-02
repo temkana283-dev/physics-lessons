@@ -13,10 +13,10 @@ const NAV = [
 
 export function Logo() {
   return (
-    <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
-      <rect width="32" height="32" rx="8" fill="var(--cobalt)" />
-      <path d="M6 24 Q16 2 26 24" fill="none" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" />
-      <circle cx="21" cy="13" r="3" fill="var(--amber)" />
+    <svg viewBox="0 0 40 32" width="40" height="32" aria-hidden="true" className="logo">
+      <path d="M3 28 H37" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+      <path d="M5 27 C 10 4, 24 2, 34 27" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeDasharray="3.5 3.2" />
+      <circle cx="25" cy="9.5" r="4" fill="var(--pen)" />
     </svg>
   )
 }
@@ -45,7 +45,7 @@ export default function Header() {
       <div className="wrap header-row">
         <Link to="/" className="brand" aria-label="Нүүр хуудас">
           <Logo />
-          <span>Физик<small>нээлттэй хичээл</small></span>
+          <span>Физик<small>нээлттэй дэвтэр</small></span>
         </Link>
         <nav className={`main-nav ${open ? 'open' : ''}`} aria-label="Үндсэн цэс">
           {NAV.map(([to, label]) => (
