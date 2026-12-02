@@ -1,6 +1,7 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { CHAPTERS, getChapter } from '../data'
+import type { QuizQuestion } from '../data/types'
 import { useProgress } from '../lib/progress'
 
 export default function Quiz() {
@@ -30,6 +31,25 @@ export default function Quiz() {
   return <QuizRun key={chapter.id} chapterId={chapter.id} />
 }
 
+function shuffle<T>(a: T[]): T[] {
+  const b = [...a]
+  for (let i = b.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[b[i], b[j]] = [b[j], b[i]]
+  }
+  return b
+}
+
+const PINNED = /^(Бүгд|Аль нь ч|Дээрх)/
+
+function shuffleQuiz(qs: QuizQuestion[]): QuizQuestion[] {
+  return shuffle(qs).map((q) => {
+    const idx = q.options.map((_, k) => k)
+    const order = [...shuffle(idx.filter((k) => !PINNED.test(q.options[k]))), ...idx.filter((k) => PINNED.test(q.options[k]))]
+    return { ...q, options: order.map((k) => q.options[k]), correct: order.indexOf(q.correct) }
+  })
+}
+
 function QuizRun({ chapterId }: { chapterId: string }) {
   const chapter = getChapter(chapterId)!
   const { setQuiz } = useProgress()
@@ -37,7 +57,7 @@ function QuizRun({ chapterId }: { chapterId: string }) {
   const [picked, setPicked] = useState<number | null>(null)
   const [score, setScore] = useState(0)
   const [finished, setFinished] = useState(false)
-  const qs = chapter.quiz
+  const [qs, setQs] = useState(() => shuffleQuiz(chapter.quiz))
   const q = qs[i]
   const pick = (k: number) => {
     if (picked !== null) return
@@ -53,7 +73,21 @@ function QuizRun({ chapterId }: { chapterId: string }) {
       setPicked(null)
     }
   }
-  const restart = () => { setI(0); setPicked(null); setScore(0); setFinished(false) }
+  const restart = () => { setQs(shuffleQuiz(chapter.quiz)); setI(0); setPicked(null); setScore(0); setFinished(false) }
+  useEffect(() => {
+    if (finished || picked !== null) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.ctrlKey || e.metaKey || e.altKey || (e.target as HTMLElement).tagName === 'INPUT') return
+      const k = Number(e.key) - 1
+      if (k >= 0 && k < q.options.length) {
+        e.preventDefault()
+        setPicked(k)
+        if (k === q.correct) setScore((s) => s + 1)
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [finished, picked, q])
   const pct = Math.round((score / qs.length) * 100)
   return (
     <div className="wrap page narrow" style={{ '--c': chapter.color } as React.CSSProperties}>
@@ -82,6 +116,7 @@ function QuizRun({ chapterId }: { chapterId: string }) {
                 <button type="button" key={k} className={`option ${state}`} onClick={() => pick(k)} disabled={picked !== null}>
                   <span className="opt-letter">{'АБВГ'[k]}</span>
                   <span className="opt-text">{o}</span>
+                  <kbd className="opt-key" aria-hidden="true">{k + 1}</kbd>
                 </button>
               )
             })}

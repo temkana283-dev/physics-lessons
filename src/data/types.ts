@@ -44,3 +44,10 @@ export interface Chapter {
   formulas: Formula[]
   quiz: QuizQuestion[]
 }
+
+export interface Problem {
+  q: string
+  hint: string
+  steps: string[]
+  answer: string
+}

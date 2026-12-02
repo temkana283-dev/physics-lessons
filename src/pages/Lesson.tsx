@@ -1,5 +1,6 @@
 import { Link, useParams } from 'react-router-dom'
-import Blocks, { slug } from '../components/Blocks'
+import Blocks, { Problems, slug } from '../components/Blocks'
+import { PROBLEMS } from '../data/problems'
 import { ALL_LESSONS, getLesson, LEVEL_LABEL, lessonKey } from '../data'
 import { useProgress } from '../lib/progress'
 import NotFound from './NotFound'
@@ -14,6 +15,7 @@ export default function LessonPage() {
   const gi = ALL_LESSONS.findIndex((x) => x.chapter.id === chapter.id && x.lesson.id === lesson.id)
   const prev = ALL_LESSONS[gi - 1]
   const next = ALL_LESSONS[gi + 1]
+  const problems = PROBLEMS[`${chapter.id}/${lesson.id}`]
   const headings = lesson.blocks.filter((b) => b.t === 'h').map((b) => (b as { text: string }).text)
   return (
     <div className="wrap page lesson-page" style={{ '--c': chapter.color } as React.CSSProperties}>
@@ -47,6 +49,7 @@ export default function LessonPage() {
         </header>
         <div className="prose">
           <Blocks blocks={lesson.blocks} />
+          {problems && <Problems items={problems} />}
         </div>
         <div className="lesson-done">
           <button type="button" className={`btn ${done[key] ? '' : 'primary'}`} onClick={() => toggleDone(key)} aria-pressed={!!done[key]}>

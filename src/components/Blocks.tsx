@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import type { Block } from '../data/types'
+import type { Block, Problem } from '../data/types'
 import { SIMS } from './sims'
 import { Rich, Tex } from './Tex'
 
@@ -20,6 +20,42 @@ function Example({ q, steps, answer, n }: { q: string; steps: string[]; answer: 
           <p className="answer"><span>Хариу:</span> <Rich text={answer} /></p>
         </div>
       )}
+    </section>
+  )
+}
+
+function ProblemCard({ p, n }: { p: Problem; n: number }) {
+  const [hint, setHint] = useState(false)
+  const [open, setOpen] = useState(false)
+  return (
+    <li className="problem">
+      <span className="problem-n">{n}.</span>
+      <p><Rich text={p.q} /></p>
+      <div className="row">
+        <button type="button" className="btn small" aria-expanded={hint} onClick={() => setHint((h) => !h)}>
+          {hint ? 'Зөвлөгөөг нуух' : 'Зөвлөгөө'}
+        </button>
+        <button type="button" className="btn small" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
+          {open ? 'Бодолтыг нуух' : 'Бодолтыг харах'}
+        </button>
+      </div>
+      {hint && <p className="problem-hint"><Rich text={p.hint} /></p>}
+      {open && (
+        <div className="solution">
+          <ol>{p.steps.map((s, i) => <li key={i}><Rich text={s} /></li>)}</ol>
+          <p className="answer"><span>Хариу:</span> <Rich text={p.answer} /></p>
+        </div>
+      )}
+    </li>
+  )
+}
+
+export function Problems({ items }: { items: Problem[] }) {
+  return (
+    <section className="homework" aria-labelledby="homework-title">
+      <h2 id="homework-title">Бие даан бодох бодлого</h2>
+      <p className="homework-sub">Эхлээд өөрөө бодоод үз. Гацвал зөвлөгөөг, дараа нь бодолтыг хар.</p>
+      <ol className="problems">{items.map((p, i) => <ProblemCard key={i} p={p} n={i + 1} />)}</ol>
     </section>
   )
 }
