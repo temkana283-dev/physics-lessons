@@ -9,6 +9,7 @@ import Home from './pages/Home'
 import Labs from './pages/Labs'
 import LessonPage from './pages/Lesson'
 import NotFound from './pages/NotFound'
+import Problems from './pages/Problems'
 import Quiz from './pages/Quiz'
 import Tools from './pages/Tools'
 
@@ -33,6 +34,7 @@ export default function App() {
           <Route path="/chapter/:cid/:lid" element={<LessonPage />} />
           <Route path="/labs" element={<Labs />} />
           <Route path="/formulas" element={<Formulas />} />
+          <Route path="/problems" element={<Problems />} />
           <Route path="/quiz" element={<Quiz />} />
           <Route path="/quiz/:cid" element={<Quiz />} />
           <Route path="/tools" element={<Tools />} />

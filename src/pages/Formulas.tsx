@@ -1,10 +1,19 @@
 import { useMemo, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { Tex } from '../components/Tex'
 import { CHAPTERS } from '../data'
 
 export default function Formulas() {
   const [ch, setCh] = useState('all')
-  const [q, setQ] = useState('')
+  const [params] = useSearchParams()
+  const [q, setQ] = useState(params.get('q') ?? '')
+  const [copied, setCopied] = useState('')
+  const copy = (name: string, tex: string) => {
+    navigator.clipboard?.writeText(tex).then(() => {
+      setCopied(name)
+      setTimeout(() => setCopied((c) => (c === name ? '' : c)), 1500)
+    })
+  }
   const list = useMemo(() => {
     const s = q.trim().toLowerCase()
     return CHAPTERS.filter((c) => ch === 'all' || c.id === ch)
@@ -35,6 +44,7 @@ export default function Formulas() {
             {items.map((f) => (
               <div key={f.name} className="formula-card">
                 <span className="fc-name">{f.name}</span>
+                <button type="button" className="fc-copy no-print" onClick={() => copy(f.name, f.tex)} aria-label={`${f.name} томьёог LaTeX хэлбэрээр хуулах`}>{copied === f.name ? 'хуулсан ✓' : 'хуулах'}</button>
                 <Tex tex={f.tex} block />
                 {f.vars && <span className="fc-vars">{f.vars}</span>}
               </div>

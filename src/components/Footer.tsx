@@ -17,12 +17,13 @@ export default function Footer() {
           <span className="footer-head">Хэрэгсэл</span>
           <Link to="/labs">Туршилтууд</Link>
           <Link to="/formulas">Томьёоны хуудас</Link>
+          <Link to="/problems">Бодлогын банк</Link>
           <Link to="/quiz">Тест</Link>
           <Link to="/tools">Нэгж хувиргагч</Link>
           <Link to="/about">Сайтын тухай</Link>
         </nav>
       </div>
-      <div className="wrap footer-bottom">Физикийн хичээлийн бие даалтын ажил. Агуулгыг сургалтын зорилгоор чөлөөтэй ашиглаж болно.</div>
+      <div className="wrap footer-bottom">Физикийн хичээлийн бие даалтын ажил. Агуулгыг сургалтын зорилгоор чөлөөтэй ашиглаж болно. <a href="https://github.com/temkana283-dev/physics-lessons/issues/new" target="_blank" rel="noreferrer">Алдаа олсон уу? Сайтыг сайжруулахад туслаарай →</a></div>
     </footer>
   )
 }

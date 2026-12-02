@@ -1,12 +1,14 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
-import { ALL_LESSONS } from '../data'
+import { ALL_LESSONS, CHAPTERS } from '../data'
+import { PROBLEMS } from '../data/problems'
 import { useTheme } from '../lib/progress'
 
 const NAV = [
   ['/', 'Хичээлүүд'],
   ['/labs', 'Туршилтууд'],
   ['/formulas', 'Томьёо'],
+  ['/problems', 'Бодлого'],
   ['/quiz', 'Тест'],
   ['/tools', 'Хэрэгсэл'],
 ] as const
@@ -36,9 +38,22 @@ export default function Header() {
   const results = useMemo(() => {
     const s = q.trim().toLowerCase()
     if (s.length < 2) return []
-    return ALL_LESSONS.filter(({ lesson, chapter }) =>
-      `${lesson.title} ${lesson.summary} ${chapter.title}`.toLowerCase().includes(s),
-    ).slice(0, 7)
+    const out: { to: string; title: string; sub: string; color: string; kind: string }[] = []
+    for (const { lesson, chapter } of ALL_LESSONS) {
+      const text = lesson.blocks.map((b) => ('text' in b ? b.text : 'label' in b ? b.label ?? '' : '')).join(' ')
+      const head = `${lesson.title} ${lesson.summary} ${chapter.title}`.toLowerCase()
+      if (head.includes(s) || text.toLowerCase().includes(s))
+        out.push({ to: `/chapter/${chapter.id}/${lesson.id}`, title: lesson.title, sub: chapter.title, color: chapter.color, kind: head.includes(s) ? 'Хичээл' : 'Ойлголт' })
+    }
+    for (const c of CHAPTERS)
+      for (const f of c.formulas)
+        if (`${f.name} ${f.vars}`.toLowerCase().includes(s))
+          out.push({ to: `/formulas?q=${encodeURIComponent(f.name)}`, title: f.name, sub: c.title, color: c.color, kind: 'Томьёо' })
+    for (const { lesson, chapter } of ALL_LESSONS)
+      if ((PROBLEMS[`${chapter.id}/${lesson.id}`] ?? []).some((p) => p.q.toLowerCase().includes(s)))
+        out.push({ to: `/chapter/${chapter.id}/${lesson.id}`, title: `Бодлого: ${lesson.title}`, sub: chapter.title, color: chapter.color, kind: 'Бодлого' })
+    const rank = { Хичээл: 0, Томьёо: 1, Ойлголт: 2, Бодлого: 3 } as Record<string, number>
+    return out.sort((a, b) => rank[a.kind] - rank[b.kind]).slice(0, 9)
   }, [q])
   return (
     <header className="site-header">
@@ -56,26 +71,26 @@ export default function Header() {
           <div className="search" ref={boxRef}>
             <input
               type="search"
-              placeholder="Хичээл хайх…"
+              placeholder="Хичээл, томьёо хайх…"
               aria-label="Хичээл хайх"
               value={q}
               onChange={(e) => setQ(e.target.value)}
               onFocus={() => setFocus(true)}
               onBlur={() => setTimeout(() => setFocus(false), 150)}
               onKeyDown={(e) => {
-                if (e.key === 'Enter' && results[0]) nav(`/chapter/${results[0].chapter.id}/${results[0].lesson.id}`)
+                if (e.key === 'Enter' && results[0]) nav(results[0].to)
               }}
             />
             {focus && q.trim().length >= 2 && (
               <ul className="search-results" role="listbox">
-                {results.length === 0 && <li className="empty">"{q}" гэсэн хичээл олдсонгүй. Өөр үгээр хайгаад үзээрэй.</li>}
-                {results.map(({ chapter, lesson }) => (
-                  <li key={chapter.id + lesson.id}>
-                    <Link to={`/chapter/${chapter.id}/${lesson.id}`}>
-                      <span className="dot" style={{ background: chapter.color }} />
+                {results.length === 0 && <li className="empty">"{q}" гэсэн үр дүн олдсонгүй. Өөр үгээр хайгаад үзээрэй.</li>}
+                {results.map((r) => (
+                  <li key={r.kind + r.to + r.title}>
+                    <Link to={r.to}>
+                      <span className="dot" style={{ background: r.color }} />
                       <span>
-                        <strong>{lesson.title}</strong>
-                        <small>{chapter.title}</small>
+                        <strong>{r.title}</strong>
+                        <small>{r.kind} · {r.sub}</small>
                       </span>
                     </Link>
                   </li>

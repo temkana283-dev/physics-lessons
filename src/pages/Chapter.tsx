@@ -15,6 +15,16 @@ export default function ChapterPage() {
       <header className="page-head chapter-head">
         <h1>{chapter.title}</h1>
         <p className="lead">{chapter.description}</p>
+        {(() => {
+          const d = chapter.lessons.filter((l) => done[lessonKey(chapter.id, l.id)]).length
+          const pct = Math.round((d / chapter.lessons.length) * 100)
+          return (
+            <p className="chapter-progress">
+              <span className="bar"><span style={{ width: `${pct}%` }} /></span>
+              <span>{d}/{chapter.lessons.length} хичээл · {pct}%</span>
+            </p>
+          )
+        })()}
       </header>
       <div className="chapter-layout">
         <ol className="lesson-list">

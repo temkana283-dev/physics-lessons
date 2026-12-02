@@ -3,6 +3,24 @@ import type { Block, Problem } from '../data/types'
 import { SIMS } from './sims'
 import { Rich, Tex } from './Tex'
 
+function Steps({ steps, answer }: { steps: string[]; answer: string }) {
+  const [shown, setShown] = useState(1)
+  const all = shown >= steps.length
+  return (
+    <div className="solution">
+      <ol>{steps.slice(0, shown).map((s, i) => <li key={i}><Rich text={s} /></li>)}</ol>
+      {all ? (
+        <p className="answer"><span>Хариу:</span> <Rich text={answer} /></p>
+      ) : (
+        <div className="row">
+          <button type="button" className="btn small" onClick={() => setShown((n) => n + 1)}>Дараагийн алхам ({shown}/{steps.length})</button>
+          <button type="button" className="text-link plain" onClick={() => setShown(steps.length)}>Бүгдийг харах</button>
+        </div>
+      )}
+    </div>
+  )
+}
+
 function Example({ q, steps, answer, n }: { q: string; steps: string[]; answer: string; n: number }) {
   const [open, setOpen] = useState(false)
   return (
@@ -14,22 +32,20 @@ function Example({ q, steps, answer, n }: { q: string; steps: string[]; answer: 
       <button type="button" className="btn small" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
         {open ? 'Бодолтыг нуух' : 'Бодолтыг харах'}
       </button>
-      {open && (
-        <div className="solution">
-          <ol>{steps.map((s, i) => <li key={i}><Rich text={s} /></li>)}</ol>
-          <p className="answer"><span>Хариу:</span> <Rich text={answer} /></p>
-        </div>
-      )}
+      {open && <Steps steps={steps} answer={answer} />}
     </section>
   )
 }
 
-function ProblemCard({ p, n }: { p: Problem; n: number }) {
+export const LEVELS = { 1: 'Амархан', 2: 'Дунд', 3: 'Хэцүү' } as const
+
+export function ProblemCard({ p, n }: { p: Problem; n: number }) {
   const [hint, setHint] = useState(false)
   const [open, setOpen] = useState(false)
   return (
     <li className="problem">
       <span className="problem-n">{n}.</span>
+      {p.level && <span className={`diff diff-${p.level}`}>{LEVELS[p.level]}</span>}
       <p><Rich text={p.q} /></p>
       <div className="row">
         <button type="button" className="btn small" aria-expanded={hint} onClick={() => setHint((h) => !h)}>
@@ -40,12 +56,7 @@ function ProblemCard({ p, n }: { p: Problem; n: number }) {
         </button>
       </div>
       {hint && <p className="problem-hint"><Rich text={p.hint} /></p>}
-      {open && (
-        <div className="solution">
-          <ol>{p.steps.map((s, i) => <li key={i}><Rich text={s} /></li>)}</ol>
-          <p className="answer"><span>Хариу:</span> <Rich text={p.answer} /></p>
-        </div>
-      )}
+      {open && <Steps steps={p.steps} answer={p.answer} />}
     </li>
   )
 }

@@ -1,6 +1,8 @@
 import { Link, useParams } from 'react-router-dom'
 import Blocks, { Problems, slug } from '../components/Blocks'
+import { EXTRAS } from '../data/extras'
 import { PROBLEMS } from '../data/problems'
+import { Rich } from '../components/Tex'
 import { ALL_LESSONS, getLesson, LEVEL_LABEL, lessonKey } from '../data'
 import { useProgress } from '../lib/progress'
 import NotFound from './NotFound'
@@ -16,6 +18,7 @@ export default function LessonPage() {
   const prev = ALL_LESSONS[gi - 1]
   const next = ALL_LESSONS[gi + 1]
   const problems = PROBLEMS[`${chapter.id}/${lesson.id}`]
+  const extra = EXTRAS[key]
   const headings = lesson.blocks.filter((b) => b.t === 'h').map((b) => (b as { text: string }).text)
   return (
     <div className="wrap page lesson-page" style={{ '--c': chapter.color } as React.CSSProperties}>
@@ -45,10 +48,23 @@ export default function LessonPage() {
           <p className="lesson-tags">
             <span className={`level level-${lesson.level}`}>{LEVEL_LABEL[lesson.level]}</span>
             <span>Унших хугацаа {lesson.minutes} мин</span>
+            <button type="button" className="text-link plain no-print" onClick={() => window.print()}>Хэвлэх / PDF</button>
           </p>
         </header>
         <div className="prose">
           <Blocks blocks={lesson.blocks} />
+          {extra && (
+            <div className="recap">
+              <section className="takeaways">
+                <h2>Гол санаа</h2>
+                <ul>{extra.takeaways.map((t) => <li key={t}><Rich text={t} /></li>)}</ul>
+              </section>
+              <section className="uses">
+                <h2>Хаана хэрэглэгддэг вэ?</h2>
+                <ul>{extra.uses.map((t) => <li key={t}>{t}</li>)}</ul>
+              </section>
+            </div>
+          )}
           {problems && <Problems items={problems} />}
         </div>
         <div className="lesson-done">

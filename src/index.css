@@ -33,8 +33,8 @@
   --paper: #1f2b25;
   --surface: #25332c;
   --ink: #eeede4;
-  --muted: #a8b5ac;
-  --line: rgba(238, 237, 228, 0.2);
+  --muted: #c3cec6;
+  --line: rgba(238, 237, 228, 0.3);
   --grid: rgba(238, 237, 228, 0.045);
   --grid-strong: rgba(238, 237, 228, 0.08);
   --pen: #ff9a86;
@@ -503,3 +503,40 @@ input[type='range']:focus-visible { outline: 2px dashed var(--pen); outline-offs
 .stage-svg .lvl-t { font: 600 11px var(--mono); fill: var(--muted); }
 .nuc { fill: var(--pen); transition: fill .3s; }
 .nuc.gone { fill: var(--line); }
+
+/* Recap, difficulty, progress, copy */
+.recap { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin: 44px 0 0; }
+.recap section { border: 2px solid var(--ink); padding: 16px 20px; background: var(--surface); }
+.recap h2 { font: 700 1.6rem/1.1 var(--hand); margin: 0 0 8px; border: 0; color: var(--pen); }
+.recap h2::before { display: none; }
+.recap ul { margin: 0; padding-left: 1.1em; }
+.recap li { margin-bottom: 6px; }
+.uses h2 { color: var(--blue-ink); }
+.diff { display: inline-block; margin: 0 0 6px; font: 600 .7rem/1.4 var(--mono); text-transform: uppercase; letter-spacing: .04em; padding: 1px 7px; border: 1.5px solid currentColor; }
+.diff-1 { color: #1f7a45; } .diff-2 { color: #a86400; } .diff-3 { color: #c8372d; }
+.homework.bank { margin: 28px 0; transform: none; }
+.homework.bank h2 a { color: inherit; }
+.count-note { color: var(--pen); font-size: 1.3rem; margin: 6px 0 0; }
+.chapter-progress { display: flex; gap: 12px; align-items: center; font: .85rem var(--mono); color: var(--muted); max-width: 420px; }
+.chapter-progress .bar { flex: 1; }
+.formula-card { position: relative; }
+.fc-copy { position: absolute; top: 8px; right: 10px; border: 0; background: transparent; font: 600 .7rem var(--mono); color: var(--muted); cursor: pointer; text-decoration: underline dotted; opacity: 0; transition: opacity .15s; }
+.formula-card:hover .fc-copy, .fc-copy:focus-visible { opacity: 1; }
+@media (hover: none) { .fc-copy { opacity: 1; } }
+.text-link.plain { background: none; border: 0; padding: 0; cursor: pointer; font: inherit; color: var(--blue-ink); text-decoration: underline; }
+@media (max-width: 720px) { .recap { grid-template-columns: 1fr; } }
+@media print {
+  .site-header, .site-footer, .lesson-nav, .pager, .lesson-done, .sim, .no-print, .skip { display: none !important; }
+  .lesson-page { display: block; }
+  body { background: #fff; }
+  .solution { display: block; }
+}
+[data-theme='dark'] .homework { background: var(--surface); color: var(--ink); border: 1.5px dashed var(--line); }
+[data-theme='dark'] .homework h2, [data-theme='dark'] .homework .katex { color: var(--ink); }
+[data-theme='dark'] .homework-sub { color: var(--muted); }
+[data-theme='dark'] .problem { border-top-color: var(--line); }
+[data-theme='dark'] .problem-n, [data-theme='dark'] .homework .answer > span:first-child { color: var(--pen); }
+[data-theme='dark'] .homework .answer { border-color: var(--pen); }
+[data-theme='dark'] .problem-hint { color: var(--blue-ink); }
+[data-theme='dark'] .homework .btn { background: var(--surface); color: var(--ink); border-color: var(--ink); box-shadow: 2px 2px 0 var(--ink); }
+[data-theme='dark'] .diff-1 { color: #8fe3a8; } [data-theme='dark'] .diff-2 { color: #ffc46b; } [data-theme='dark'] .diff-3 { color: #ff9a86; }
