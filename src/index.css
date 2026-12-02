@@ -493,3 +493,13 @@ input[type='range']:focus-visible { outline: 2px dashed var(--pen); outline-offs
 .option:disabled .opt-key { visibility: hidden; }
 @media (hover: none) { .opt-key { display: none; } }
 @media print { .homework { transform: none; box-shadow: none; background: none; border: 1px solid #999; } .homework .btn { display: none; } }
+
+/* New sims */
+.lamp { fill: var(--surface); stroke: var(--ink); stroke-width: 2; }
+.plate { fill: var(--muted); stroke: var(--ink); stroke-width: 1.5; }
+.electron { fill: var(--blue-ink); stroke: var(--ink); stroke-width: 1; }
+.level-line { stroke: var(--muted); stroke-width: 2; }
+.level-line.on { stroke: var(--ink); stroke-width: 3; }
+.stage-svg .lvl-t { font: 600 11px var(--mono); fill: var(--muted); }
+.nuc { fill: var(--pen); transition: fill .3s; }
+.nuc.gone { fill: var(--line); }

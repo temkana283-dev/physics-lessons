@@ -5,6 +5,7 @@ const r = String.raw
 export const PROBLEMS: Record<string, Problem[]> = {
   'mechanics/kinematics': [
     {
+      level: 1,
       q: r`Галт тэрэг 72 км/ц хурдтай явж байгаад тоормослож, 20 с-ийн дараа зогсов. Хурдатгал болон тоормослох замыг ол.`,
       hint: r`Эхлээд хурдаа м/с болго. Эцсийн хурд $v = 0$.`,
       steps: [
@@ -15,6 +16,7 @@ export const PROBLEMS: Record<string, Problem[]> = {
       answer: r`$a = -1$ м/с², $S = 200$ м`,
     },
     {
+      level: 2,
       q: r`Бөмбөгийг 20 м/с хурдтай босоо дээш шидэв. Хамгийн их өндөр, гарт буцаж ирэх хугацааг ол. ($g = 10$ м/с²)`,
       hint: r`Хамгийн дээд цэгт хурд тэг болно. Өгсөх, буух хугацаа тэнцүү.`,
       steps: [
@@ -27,6 +29,7 @@ export const PROBLEMS: Record<string, Problem[]> = {
   ],
   'mechanics/projectile': [
     {
+      level: 2,
       q: r`Бөмбөгийг 30 м/с хурдтай, тэнгэрийн хаяатай $30^\circ$ өнцөг үүсгэн шидэв. Нислэгийн хугацаа, хамгийн их өндөр, нислэгийн алслалтыг ол. ($g = 10$ м/с²)`,
       hint: r`$\sin 30^\circ = 0.5$, $\sin 60^\circ \approx 0.866$.`,
       steps: [
@@ -37,6 +40,7 @@ export const PROBLEMS: Record<string, Problem[]> = {
       answer: r`$t = 3$ с, $H = 11.25$ м, $L \approx 78$ м`,
     },
     {
+      level: 2,
       q: r`80 м өндөр хадан цохионоос чулууг 15 м/с хурдтай хэвтээ чиглэлд шидэв. Хэдэн секундын дараа, цохионоос хэр хол газарт унах вэ? ($g = 10$ м/с²)`,
       hint: r`Босоо чиглэлд чулуу яг чөлөөт уналт хийнэ.`,
       steps: [
@@ -48,6 +52,7 @@ export const PROBLEMS: Record<string, Problem[]> = {
   ],
   'mechanics/newton': [
     {
+      level: 1,
       q: r`5 кг хайрцгийг хэвтээ шалан дээгүүр 30 Н хүчээр татав. Үрэлтийн коэффициент $\mu = 0.2$ бол хайрцаг ямар хурдатгалтай хөдлөх вэ? ($g = 10$ м/с²)`,
       hint: r`Үрэлтийн хүч $F_{\text{тр}} = \mu m g$. Ньютоны II хуульд хүчний нийлбэрийг ав.`,
       steps: [
@@ -58,6 +63,7 @@ export const PROBLEMS: Record<string, Problem[]> = {
       answer: r`$a = 4$ м/с²`,
     },
     {
+      level: 2,
       q: r`60 кг хүн 2 м/с² хурдатгалтай дээшээ хөдөлж буй лифтэнд жинлүүр дээр зогсож байна. Жинлүүр хэдийг заах вэ? ($g = 10$ м/с²)`,
       hint: r`Жинлүүр тулгуурын хариу үйлчлэлийн хүч $N$-ийг хэмжинэ.`,
       steps: [
@@ -70,6 +76,7 @@ export const PROBLEMS: Record<string, Problem[]> = {
   ],
   'mechanics/energy': [
     {
+      level: 1,
       q: r`2 кг бие 5 м өндрөөс чөлөөтэй унав. Газарт хүрэх агшин дахь хурд ба кинетик энергийг ол. ($g = 10$ м/с²)`,
       hint: r`Энерги хадгалагдана: $mgh = \dfrac{m v^2}{2}$.`,
       steps: [
@@ -79,6 +86,7 @@ export const PROBLEMS: Record<string, Problem[]> = {
       answer: r`$v = 10$ м/с, $E_k = 100$ Ж`,
     },
     {
+      level: 2,
       q: r`Цахилгаан мотор 50 кг ачааг 20 с-д 10 м өндөрт жигд өргөв. Моторын чадлыг ол. ($g = 10$ м/с²)`,
       hint: r`Жигд өргөхөд хийсэн ажил нь потенциал энергийн өөрчлөлттэй тэнцүү.`,
       steps: [
@@ -90,6 +98,7 @@ export const PROBLEMS: Record<string, Problem[]> = {
   ],
   'mechanics/momentum': [
     {
+      level: 2,
       q: r`3 м/с хурдтай явж буй 2 кг тэрэг тайван байгаа 1 кг тэрэгтэй мөргөлдөж, хамт наалдан явав. Мөргөлдөөний дараах хурд ба алдагдсан кинетик энергийг ол.`,
       hint: r`Импульс хадгалагдана, харин уян бус мөргөлдөөнд кинетик энерги хадгалагдахгүй.`,
       steps: [
@@ -100,6 +109,7 @@ export const PROBLEMS: Record<string, Problem[]> = {
       answer: r`$v = 2$ м/с, $\Delta E = 3$ Ж`,
     },
     {
+      level: 1,
       q: r`Мөсөн дээр тайван зогсож буй 60 кг хүн 2 кг бөмбөгийг 15 м/с хурдтай урагш шидэв. Хүн ямар хурдтай хойшоо гулсах вэ?`,
       hint: r`Эхэнд системийн импульс тэг байсан.`,
       steps: [
@@ -111,6 +121,7 @@ export const PROBLEMS: Record<string, Problem[]> = {
   ],
   'mechanics/circular': [
     {
+      level: 1,
       q: r`0.5 кг бөмбөгийг 1 м урт утсанд уяад хэвтээ хавтгайд 2 м/с хурдтай эргүүлэв. Төвд тэмүүлэх хурдатгал ба утасны татах хүчийг ол (таталцлыг тооцохгүй).`,
       hint: r`$a = \dfrac{v^2}{r}$.`,
       steps: [
@@ -120,6 +131,7 @@ export const PROBLEMS: Record<string, Problem[]> = {
       answer: r`$a = 4$ м/с², $F = 2$ Н`,
     },
     {
+      level: 2,
       q: r`Дэлхийн гадаргаас Дэлхийн радиустай тэнцэх өндөрт чөлөөт уналтын хурдатгал хэд болох вэ? ($g_0 = 9.8$ м/с²)`,
       hint: r`Таталцал төвөөс хүрэх зайн квадраттай урвуу пропорциональ.`,
       steps: [
@@ -132,6 +144,7 @@ export const PROBLEMS: Record<string, Problem[]> = {
   ],
   'thermal/heat': [
     {
+      level: 1,
       q: r`2 кг усыг 20°C-аас буцлах хүртэл халаахад хэдэн дулаан хэрэгтэй вэ? ($c = 4200$ Ж/(кг·°C))`,
       hint: r`$Q = c m \Delta t$.`,
       steps: [
@@ -141,6 +154,7 @@ export const PROBLEMS: Record<string, Problem[]> = {
       answer: r`$672$ кЖ`,
     },
     {
+      level: 2,
       q: r`80°C-ийн 1 кг ус ба 20°C-ийн 3 кг усыг холив. Холимгийн температурыг ол (дулаан алдагдахгүй).`,
       hint: r`Халуун усны алдсан дулаан = хүйтэн усны авсан дулаан.`,
       steps: [
@@ -153,6 +167,7 @@ export const PROBLEMS: Record<string, Problem[]> = {
   ],
   'thermal/ideal-gas': [
     {
+      level: 1,
       q: r`Битүү саван дахь хийн температур 27°C, даралт 100 кПа. Хийг 127°C хүртэл халаавал даралт хэд болох вэ?`,
       hint: r`Эзлэхүүн тогтмол: $\dfrac{p_1}{T_1} = \dfrac{p_2}{T_2}$. Температурыг Кельвинээр ав.`,
       steps: [
@@ -162,6 +177,7 @@ export const PROBLEMS: Record<string, Problem[]> = {
       answer: r`$\approx 133$ кПа`,
     },
     {
+      level: 2,
       q: r`2 моль идеал хий 300 K температурт 0.05 м³ эзлэхүүнтэй байна. Даралтыг ол. ($R = 8.31$ Ж/(моль·K))`,
       hint: r`Менделеев-Клапейроны тэгшитгэл $pV = \nu R T$.`,
       steps: [
@@ -173,6 +189,7 @@ export const PROBLEMS: Record<string, Problem[]> = {
   ],
   'thermal/thermodynamics': [
     {
+      level: 1,
       q: r`Хийд 500 Ж дулаан өгөхөд хий тэлж, 200 Ж ажил хийв. Хийн дотоод энерги хэрхэн өөрчлөгдөх вэ?`,
       hint: r`Термодинамикийн I хууль: $Q = \Delta U + A$.`,
       steps: [
@@ -182,6 +199,7 @@ export const PROBLEMS: Record<string, Problem[]> = {
       answer: r`$300$ Ж-аар нэмэгдэнэ`,
     },
     {
+      level: 2,
       q: r`Халаагуурын температур 527°C, хөргөгчийнх 27°C бол хамгийн их боломжит (Карногийн) АҮК хэд вэ?`,
       hint: r`$\eta = 1 - \dfrac{T_{\text{х}}}{T_{\text{н}}}$, Кельвинээр.`,
       steps: [
@@ -193,6 +211,7 @@ export const PROBLEMS: Record<string, Problem[]> = {
   ],
   'electricity/electrostatics': [
     {
+      level: 1,
       q: r`2 мкКл ба 3 мкКл цэнэгүүд вакуумд 30 см зайтай байна. Харилцан үйлчлэлийн хүчийг ол. ($k = 9 \cdot 10^9$ Н·м²/Кл²)`,
       hint: r`Кулоны хууль. мкКл $= 10^{-6}$ Кл.`,
       steps: [
@@ -202,6 +221,7 @@ export const PROBLEMS: Record<string, Problem[]> = {
       answer: r`$0.6$ Н, түлхэлцэнэ`,
     },
     {
+      level: 2,
       q: r`4 нКл цэгэн цэнэгээс 2 м зайд цахилгаан орны хүчлэг хэд вэ?`,
       hint: r`$E = k \dfrac{q}{r^2}$. нКл $= 10^{-9}$ Кл.`,
       steps: [
@@ -212,6 +232,7 @@ export const PROBLEMS: Record<string, Problem[]> = {
   ],
   'electricity/current': [
     {
+      level: 2,
       q: r`6 Ом ба 3 Ом эсэргүүцлийг зэрэгцээ холбож, 12 В тэжээлд залгав. Нийт эсэргүүцэл, нийт гүйдэл, салаа тус бүрийн гүйдлийг ол.`,
       hint: r`Зэрэгцээ холболтод хүчдэл ижил: $\dfrac{1}{R} = \dfrac{1}{R_1} + \dfrac{1}{R_2}$.`,
       steps: [
@@ -222,6 +243,7 @@ export const PROBLEMS: Record<string, Problem[]> = {
       answer: r`$R = 2$ Ом, $I = 6$ А, $I_1 = 2$ А, $I_2 = 4$ А`,
     },
     {
+      level: 2,
       q: r`220 В-д залгадаг 1000 Вт данхны гүйдэл, эсэргүүцэл, 6 минутад зарцуулах энергийг ол.`,
       hint: r`$P = U I$, $R = \dfrac{U^2}{P}$, $E = P t$.`,
       steps: [
@@ -234,6 +256,7 @@ export const PROBLEMS: Record<string, Problem[]> = {
   ],
   'electricity/magnetism': [
     {
+      level: 1,
       q: r`4 А гүйдэлтэй 0.5 м урт шулуун дамжуулагч 0.2 Тл соронзон орны шугамд перпендикуляр байрлана. Амперын хүчийг ол.`,
       hint: r`$F = B I L \sin\alpha$, $\alpha = 90^\circ$.`,
       steps: [
@@ -242,6 +265,7 @@ export const PROBLEMS: Record<string, Problem[]> = {
       answer: r`$0.4$ Н`,
     },
     {
+      level: 3,
       q: r`Электрон $10^6$ м/с хурдтай 0.01 Тл соронзон оронд шугамд перпендикуляр орж ирэв. Тойргийн радиусыг ол. ($m = 9.1 \cdot 10^{-31}$ кг, $e = 1.6 \cdot 10^{-19}$ Кл)`,
       hint: r`Лоренцын хүч төвд тэмүүлэх хүч болно: $e v B = \dfrac{m v^2}{r}$.`,
       steps: [
@@ -253,6 +277,7 @@ export const PROBLEMS: Record<string, Problem[]> = {
   ],
   'electricity/induction': [
     {
+      level: 1,
       q: r`100 ороодостой ороомгийг нэвтлэх соронзон урсгал 0.1 с-д 0.02 Вб-ээр жигд өөрчлөгдөв. Индукцийн ЦХХ-ийг ол.`,
       hint: r`Фарадейн хууль: $\mathcal{E} = N \dfrac{\Delta\Phi}{\Delta t}$.`,
       steps: [
@@ -261,6 +286,7 @@ export const PROBLEMS: Record<string, Problem[]> = {
       answer: r`$20$ В`,
     },
     {
+      level: 2,
       q: r`Трансформаторын анхдагч ороомог 1000, хоёрдогч ороомог 50 ороодостой. Анхдагчид 220 В өгвөл хоёрдогч дээр ямар хүчдэл гарах вэ?`,
       hint: r`$\dfrac{U_1}{U_2} = \dfrac{N_1}{N_2}$.`,
       steps: [
@@ -272,6 +298,7 @@ export const PROBLEMS: Record<string, Problem[]> = {
   ],
   'waves/oscillations': [
     {
+      level: 1,
       q: r`2.5 м урт математик дүүжингийн хэлбэлзлийн үеийг ол. ($g = 10$ м/с²)`,
       hint: r`$T = 2\pi\sqrt{\dfrac{l}{g}}$.`,
       steps: [
@@ -280,6 +307,7 @@ export const PROBLEMS: Record<string, Problem[]> = {
       answer: r`$T \approx 3.14$ с`,
     },
     {
+      level: 2,
       q: r`Хатуулаг нь 40 Н/м пүршинд 0.4 кг ачаа өлгөв. Хэлбэлзлийн үе ба давтамжийг ол.`,
       hint: r`$T = 2\pi\sqrt{\dfrac{m}{k}}$, $\nu = \dfrac{1}{T}$.`,
       steps: [
@@ -291,12 +319,14 @@ export const PROBLEMS: Record<string, Problem[]> = {
   ],
   'waves/mech-waves': [
     {
+      level: 1,
       q: r`Утсан дээрх долгионы урт 2 м, давтамж 5 Гц. Долгионы тархах хурдыг ол.`,
       hint: r`$v = \lambda \nu$.`,
       steps: [r`$v = 2 \cdot 5 = 10$ м/с.`],
       answer: r`$10$ м/с`,
     },
     {
+      level: 2,
       q: r`Далайн давалгааны хоёр зэргэлдээ оройн хоорондох зай 12 м, завь 4 с тутамд нэг дээш доош хөвнө. Давалгааны хурдыг ол.`,
       hint: r`Зэргэлдээ оройн хоорондох зай нь долгионы урт, завины хэлбэлзлийн үе нь долгионы үе.`,
       steps: [
@@ -308,12 +338,14 @@ export const PROBLEMS: Record<string, Problem[]> = {
   ],
   'waves/sound': [
     {
+      level: 1,
       q: r`Аянгын гялбааг харснаас 3 с-ийн дараа дуу нь сонсогдов. Аянга хэр хол буусан бэ? (дууны хурд 340 м/с)`,
       hint: r`Гэрэл бараг агшин зуур ирнэ, дуу харин удаан.`,
       steps: [r`$s = v t = 340 \cdot 3 = 1020$ м.`],
       answer: r`$\approx 1$ км`,
     },
     {
+      level: 3,
       q: r`680 Гц дохио өгч буй машин 20 м/с хурдтай танд ойртож байна. Та ямар давтамж сонсох вэ? (дууны хурд 340 м/с)`,
       hint: r`Үүсгэгч ойртож байгаа үед $\nu = \nu_0 \dfrac{v}{v - u}$.`,
       steps: [
@@ -325,6 +357,7 @@ export const PROBLEMS: Record<string, Problem[]> = {
   ],
   'optics/refraction': [
     {
+      level: 1,
       q: r`Гэрэл агаараас шилэн ($n = 1.5$) гадаргуу руу $30^\circ$ өнцгөөр тусав. Хугарлын өнцгийг ол.`,
       hint: r`Снеллийн хууль: $\sin\alpha = n \sin\beta$.`,
       steps: [
@@ -334,6 +367,7 @@ export const PROBLEMS: Record<string, Problem[]> = {
       answer: r`$\approx 19.5^\circ$`,
     },
     {
+      level: 2,
       q: r`Шилнээс ($n = 1.5$) агаар руу гарах гэрлийн бүрэн дотоод ойлтын хязгаар өнцгийг ол.`,
       hint: r`Хязгаар өнцөгт хугарлын өнцөг $90^\circ$ болно.`,
       steps: [
@@ -345,6 +379,7 @@ export const PROBLEMS: Record<string, Problem[]> = {
   ],
   'optics/lenses': [
     {
+      level: 2,
       q: r`Голомтын зай нь 10 см цуглуулагч линзээс 15 см зайд бие байрлана. Дүрс хаана үүсэх, ямар өсгөлттэй, ямар төрлийн дүрс болохыг ол.`,
       hint: r`Нимгэн линзийн томьёо: $\dfrac{1}{d} + \dfrac{1}{f} = \dfrac{1}{F}$.`,
       steps: [
@@ -355,6 +390,7 @@ export const PROBLEMS: Record<string, Problem[]> = {
       answer: r`$f = 30$ см, $\Gamma = 2$, бодит урвуу томорсон`,
     },
     {
+      level: 1,
       q: r`Нүдний шилний линзийн оптик хүч $-2.5$ дптр. Голомтын зай хэд, ямар линз вэ?`,
       hint: r`$D = \dfrac{1}{F}$, $F$ метрээр.`,
       steps: [
@@ -366,6 +402,7 @@ export const PROBLEMS: Record<string, Problem[]> = {
   ],
   'optics/wave-optics': [
     {
+      level: 2,
       q: r`Юнгийн туршилтад ангархайнуудын хоорондох зай 0.5 мм, дэлгэц хүртэлх зай 2 м, гэрлийн долгионы урт 500 нм. Зэргэлдээ гэрэл зурвасын хоорондох зайг ол.`,
       hint: r`$\Delta x = \dfrac{\lambda L}{d}$.`,
       steps: [
@@ -374,6 +411,7 @@ export const PROBLEMS: Record<string, Problem[]> = {
       answer: r`$2$ мм`,
     },
     {
+      level: 3,
       q: r`1 мм-т 500 зураастай дифракцын торон дээр 600 нм гэрэл тусав. Нэгдүгээр эрэмбийн максимумын өнцөг ба хамгийн их эрэмбийг ол.`,
       hint: r`Торны үе $d = \dfrac{1\text{ мм}}{500}$, максимумын нөхцөл $d \sin\varphi = k \lambda$.`,
       steps: [
@@ -386,6 +424,7 @@ export const PROBLEMS: Record<string, Problem[]> = {
   ],
   'modern/photoeffect': [
     {
+      level: 2,
       q: r`500 нм долгионы урттай фотоны энергийг Жоуль ба электрон-вольтоор ол. ($h = 6.63 \cdot 10^{-34}$ Ж·с, $c = 3 \cdot 10^8$ м/с)`,
       hint: r`$E = \dfrac{h c}{\lambda}$, $1$ эВ $= 1.6 \cdot 10^{-19}$ Ж.`,
       steps: [
@@ -395,6 +434,7 @@ export const PROBLEMS: Record<string, Problem[]> = {
       answer: r`$\approx 4 \cdot 10^{-19}$ Ж $\approx 2.5$ эВ`,
     },
     {
+      level: 2,
       q: r`Гаргах ажил нь 2.0 эВ металл дээр 3.0 эВ энергитэй фотон тусав. Фотоэлектроны хамгийн их кинетик энерги болон фотоэффектийн улаан хязгаарыг ол.`,
       hint: r`Эйнштейний тэгшитгэл $h\nu = A + E_{k}$. $hc \approx 1240$ эВ·нм.`,
       steps: [
@@ -406,6 +446,7 @@ export const PROBLEMS: Record<string, Problem[]> = {
   ],
   'modern/atom': [
     {
+      level: 2,
       q: r`Устөрөгчийн атомын электрон $n = 3$ түвшнээс $n = 2$ түвшинд шилжив. Цацруулсан фотоны энерги ба долгионы уртыг ол.`,
       hint: r`$E_n = -\dfrac{13.6}{n^2}$ эВ, $hc \approx 1240$ эВ·нм.`,
       steps: [
@@ -415,6 +456,7 @@ export const PROBLEMS: Record<string, Problem[]> = {
       answer: r`$1.89$ эВ, $\approx 656$ нм`,
     },
     {
+      level: 2,
       q: r`Устөрөгчийн атомыг $n = 2$ төлвөөс ионжуулахад хамгийн багадаа хэдэн эВ энерги хэрэгтэй вэ?`,
       hint: r`Ионжих гэдэг нь электроныг $n = \infty$ ($E = 0$) хүртэл гаргах.`,
       steps: [
@@ -426,6 +468,7 @@ export const PROBLEMS: Record<string, Problem[]> = {
   ],
   'modern/nucleus': [
     {
+      level: 1,
       q: r`Иод-131-ийн хагас задралын хугацаа 8 хоног. 80 г иодоос 32 хоногийн дараа хэд үлдэх вэ?`,
       hint: r`$N = N_0 \cdot 2^{-t/T}$.`,
       steps: [
@@ -435,6 +478,7 @@ export const PROBLEMS: Record<string, Problem[]> = {
       answer: r`$5$ г`,
     },
     {
+      level: 2,
       q: r`Уран-238 ($^{238}_{92}\text{U}$) нэг альфа задрал хийв. Ямар цөм үүсэх вэ?`,
       hint: r`Альфа бөөм бол $^{4}_{2}\text{He}$. Массын тоо ба цэнэгийн тоо хадгалагдана.`,
       steps: [
@@ -442,6 +486,87 @@ export const PROBLEMS: Record<string, Problem[]> = {
         r`$Z = 90$ бол торий: $^{238}_{92}\text{U} \to {}^{234}_{90}\text{Th} + {}^{4}_{2}\text{He}$.`,
       ],
       answer: r`$^{234}_{90}\text{Th}$ (торий)`,
+    },
+  ],
+  'modern/quantum': [
+    {
+      level: 2,
+      q: r`0.15 кг бейсболын бөмбөг 40 м/с хурдтай нисэж байна. Де Бройлийн долгионы уртыг ол. Яагаад бөмбөгийн долгионы шинж ажиглагддаггүй вэ?`,
+      hint: r`$\lambda = \dfrac{h}{m v}$.`,
+      steps: [
+        r`$p = 0.15 \cdot 40 = 6$ кг·м/с.`,
+        r`$\lambda = \dfrac{6.63\cdot10^{-34}}{6} \approx 1.1\cdot10^{-34}$ м.`,
+        r`Энэ нь протоны хэмжээнээс ч $10^{19}$ дахин бага тул ямар ч саадтай харьцуулахад дифракц ажиглагдахгүй.`,
+      ],
+      answer: r`$\approx 10^{-34}$ м`,
+    },
+    {
+      level: 3,
+      q: r`Электрон 100 В хүчдэлээр хурдассан. Де Бройлийн долгионы уртыг ол. ($m = 9.11\cdot10^{-31}$ кг, $e = 1.6\cdot10^{-19}$ Кл)`,
+      hint: r`$eU = \dfrac{p^2}{2m}$, тэгэхээр $p = \sqrt{2 m e U}$.`,
+      steps: [
+        r`$p = \sqrt{2 \cdot 9.11\cdot10^{-31} \cdot 1.6\cdot10^{-19} \cdot 100} \approx 5.4\cdot10^{-24}$ кг·м/с.`,
+        r`$\lambda = \dfrac{6.63\cdot10^{-34}}{5.4\cdot10^{-24}} \approx 1.2\cdot10^{-10}$ м.`,
+      ],
+      answer: r`$\approx 0.12$ нм`,
+    },
+  ],
+  'modern/relativity': [
+    {
+      level: 2,
+      q: r`Сансрын хөлөг $0.8c$ хурдтай нисч байна. Хөлөг дотор 10 жил өнгөрөхөд Дэлхий дээр хэдэн жил өнгөрөх вэ?`,
+      hint: r`$\gamma = \dfrac{1}{\sqrt{1 - 0.64}}$.`,
+      steps: [
+        r`$\gamma = \dfrac{1}{\sqrt{0.36}} = \dfrac{1}{0.6} \approx 1.67$.`,
+        r`$\Delta t = \gamma\,\Delta t_0 = 1.67 \cdot 10 \approx 16.7$ жил.`,
+      ],
+      answer: r`$\approx 16.7$ жил`,
+    },
+    {
+      level: 1,
+      q: r`1 кг массыг бүрэн энерги болговол хэдэн Жоуль гарах вэ?`,
+      hint: r`$E = m c^2$.`,
+      steps: [r`$E = 1 \cdot (3\cdot10^8)^2 = 9\cdot10^{16}$ Ж.`],
+      answer: r`$9\cdot10^{16}$ Ж`,
+    },
+  ],
+  'modern/nuclear-energy': [
+    {
+      level: 2,
+      q: r`Массын дутагдал 0.1 u бол холбоосын энерги хэдэн МэВ вэ?`,
+      hint: r`$1$ u $\to 931.5$ МэВ.`,
+      steps: [r`$E = 0.1 \cdot 931.5 \approx 93$ МэВ.`],
+      answer: r`$\approx 93$ МэВ`,
+    },
+    {
+      level: 3,
+      q: r`1000 МВт цахилгаан чадалтай АЦС-ын АҮК 33%. Нэг өдөрт хэдэн грамм U-235 хуваагдах вэ? (1 г U-235 → $8.2\cdot10^{10}$ Ж)`,
+      hint: r`Реакторын дулааны чадал = цахилгаан чадал / АҮК.`,
+      steps: [
+        r`Дулааны чадал $P = \dfrac{1000}{0.33} \approx 3030$ МВт.`,
+        r`Өдрийн энерги $E = 3.03\cdot10^9 \cdot 86400 \approx 2.6\cdot10^{14}$ Ж.`,
+        r`$m = \dfrac{2.6\cdot10^{14}}{8.2\cdot10^{10}} \approx 3200$ г.`,
+      ],
+      answer: r`$\approx 3.2$ кг`,
+    },
+  ],
+  'modern/semiconductors': [
+    {
+      level: 1,
+      q: r`Цэнхэр LED 460 нм гэрэл цацруулдаг. Хагас дамжуулагчийн хориотой бүсийн өргөн ойролцоогоор хэд вэ?`,
+      hint: r`$E_g \approx \dfrac{1240}{\lambda}$.`,
+      steps: [r`$E_g \approx \dfrac{1240}{460} \approx 2.7$ эВ.`],
+      answer: r`$\approx 2.7$ эВ`,
+    },
+    {
+      level: 2,
+      q: r`Цахиурын ($E_g = 1.12$ эВ) нарны зай ямар хамгийн их долгионы урттай гэрлийг шингээж цахилгаан болгох вэ?`,
+      hint: r`Фотоны энерги хориотой бүсийн өргөнөөс багагүй байх ёстой.`,
+      steps: [
+        r`$\lambda_{max} = \dfrac{1240}{1.12} \approx 1107$ нм.`,
+        r`Иймээс цахиур үзэгдэх гэрэл болон ойрын хэт улаан туяаг ашиглаж чадна.`,
+      ],
+      answer: r`$\approx 1100$ нм`,
     },
   ],
 }

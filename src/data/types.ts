@@ -1,6 +1,6 @@
 export type Level = 'school' | 'uni' | 'both'
 
-export type SimId = 'projectile' | 'pendulum' | 'ohm' | 'wave' | 'refraction' | 'gas'
+export type SimId = 'projectile' | 'pendulum' | 'ohm' | 'wave' | 'refraction' | 'gas' | 'photo' | 'bohr' | 'decay'
 
 export type Block =
   | { t: 'p'; text: string }
@@ -19,6 +19,8 @@ export interface Lesson {
   level: Level
   minutes: number
   blocks: Block[]
+  takeaways?: string[]
+  uses?: string[]
 }
 
 export interface QuizQuestion {
@@ -50,4 +52,5 @@ export interface Problem {
   hint: string
   steps: string[]
   answer: string
+  level?: 1 | 2 | 3
 }
